@@ -120,6 +120,20 @@ public class ProductsModel : PageModel
         return RedirectToPage(new { msg = $"Минимальная цена {minPrice:0.##} ₽ применена (обновлено товаров: {updated})" });
     }
 
+    public IActionResult OnPostSetMaxPrice(decimal maxPrice)
+    {
+        var user = WebSession.GetUser(HttpContext);
+        if (user == null || !user.IsAdmin) return RedirectToPage("/Index");
+
+        if (maxPrice <= 0)
+        {
+            return RedirectToPage(new { err = "Максимальная цена должна быть больше нуля" });
+        }
+
+        int updated = Database.SetMaximumPrice(maxPrice);
+        return RedirectToPage(new { msg = $"Максимальная цена {maxPrice:0.##} ₽ применена (обновлено товаров: {updated})" });
+    }
+
     public IActionResult OnPostResetPrices()
     {
         var user = WebSession.GetUser(HttpContext);
