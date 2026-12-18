@@ -149,6 +149,16 @@ public static class Database
         return cmd.ExecuteNonQuery();
     }
 
+    public static int SetMaximumPrice(decimal maxPrice)
+    {
+        using var conn = new MySqlConnection(ConnectionString);
+        conn.Open();
+
+        using var cmd = new MySqlCommand("UPDATE products SET price = @maxPrice WHERE price > @maxPrice", conn);
+        cmd.Parameters.AddWithValue("@maxPrice", maxPrice);
+        return cmd.ExecuteNonQuery();
+    }
+
     public static void ResetDefaultPrices()
     {
         var d = new Dictionary<int, decimal> {

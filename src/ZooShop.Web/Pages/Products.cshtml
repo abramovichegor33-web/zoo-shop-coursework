@@ -89,6 +89,10 @@
                 <input type="number" step="0.01" min="1" name="minPrice" placeholder="Минимальная цена (₽)" required style="width: 220px;" />
                 <button type="submit" class="accent-btn">Установить минимальную цену</button>
             </form>
+            <form method="post" asp-page-handler="SetMaxPrice" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0;" onsubmit="return confirm('Снизить цену всем товарам, которые сейчас дороже указанного значения?');">
+                <input type="number" step="0.01" min="1" name="maxPrice" placeholder="Максимальная цена (₽)" required style="width: 220px;" />
+                <button type="submit" class="accent-btn">Установить максимальную цену</button>
+            </form>
             <form method="post" asp-page-handler="ResetPrices" style="margin: 0;" onsubmit="return confirm('Вернуть всем товарам стандартные цены?');">
                 <button type="submit" class="nav-btn" style="background: #2b2e33; border: 1px solid #444;">Вернуть стандартные цены</button>
             </form>
